@@ -10,14 +10,14 @@
   * <a href="#depth">获取最新深度明细</a>
   * <a href="#deal">获取最新成交明细</a>
   * <a href="#k-line">获取K线数据</a>
-* 用户信息API
-  * 获取用户资产
-* 订单信息API
-  * 创建订单
-  * 查询我的订单
-  * 查询指定订单
-  * 撤销订单
-  * 查询指定订单的成交记录
+* <a href="#user-info">用户信息API</a>
+  * <a href="#balance">获取用户资产</a>
+* <a href="#order">订单信息API</a>
+  * <a href="#order-create">创建订单</a>
+  * <a href="#order-my">查询我的订单</a>
+  * <a href="#order-query">查询指定订单</a>
+  * <a href="#order-cancel">撤销订单</a>
+  * <a href="#order-history">查询指定订单的成交记录</a>
 # <a name="intro">介绍</a>
 ## 欢迎使用Webit开发者文档。
 
@@ -301,4 +301,255 @@ RESPONSE
   v: 交易量
   s: 是否成功,
   noData: 是否无数据
+~~~
+
+# <a name="user-info">用户信息API</a>
+## 1. Get /v2/members/user-balances  <a name="balance">获取用户资产</a>
+示例 Get https://www.webit.one/v2/members/user-balances?api_id=1AYDREQxQfsnNx3i&timestamp=1548408669619&sign=7512bf7f9dcc5ceb3a4d436ebf47b139ae39c752
+~~~
+{
+  "code": 0,
+  "data": [{
+    "symbol": "BTC",
+    "amounts": 0,
+    "frozen": 0
+  }]
+}
+~~~
+
+返回值说明
+~~~
+  symbol: 币种
+  amounts: 资产总量
+  frozen: 冻结资产
+~~~
+
+# <a name="order">订单信息API</a>
+## 1. Post /v2/orders/:type  <a name="order-create">创建订单</a>
+示例 Post https://www.webit.one/v2/orders/asks?sign=5df3d05d1608199794cb9e2b4796104cd58c364f&timestamp=1548665077675&api_id=1AYDREQxQfsnNx3i
+~~~
+{
+    "code": 0,
+    "msg": "",
+    "data": {
+        "orderId": "293474758824050688",
+        "orderKey": "a617ea72ec1d2de4c7bdf530d3a458a81aaa5867"
+    }
+}
+~~~
+
+请求参数
+
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| pairSymbol | String | 是 |交易对（如：BTC_USDT） |
+| price | BigDecimal | 是 |价格|
+| quantity | BigDecimal | 是 |数量|
+
+请求示例
+~~~
+{
+	"pairSymbol": "BTC_USDTK",
+	"price": 0.01,
+	"quantity": 10
+}
+~~~
+
+返回值说明
+~~~
+  orderId: 订单id
+  orderKey: 订单key
+~~~
+
+## 2. Get /v2/orders  <a name="order-my">查询我的订单</a>
+示例 Get https://www.webit.one/v2/orders?api_id=1AYDREQxQfsnNx3i&timestamp=1548659805873&sign=78d2ac41dfe927715dfca683b7998eecfcea1e77&pairSymbol=BTC_USDTK&states=0&size=10
+~~~
+{
+    "code": 0,
+    "msg": "",
+    "data": {
+        "empty": false,
+        "currentIndexSuffix": "xxx",
+        "content":[
+            {
+                "id": 760332,
+                "orderId": "287231550456610816",
+                "orderKey": "0b8f73ef4aeb2b630942ca0b1cc7a04f6cd0ecfc",
+                "memberId": 9443,
+                "memberKey": "wKUA1gjENmY37P62ALwSGr1GodO4B0Rc",
+                "usr": "luoyuling@xstar.io",
+                "orderType": 1,
+                "pairCode": "QEPGyX",
+                "tradeCoinKey": "IopJI6vaaGNRZH63OrgF9daJVEGwK9l6",
+                "priceCoinKey": "shZ2ztiK2yVgYohXUP6QCayaqXZxFgfw",
+                "priceType": 0,
+                "price": 1,
+                "quantity": 10,
+                "lastQuantity": 10,
+                "orderStatus": -1,
+                "createdAt": 1548647803813
+            }
+        ]
+     } 
+  }
+~~~
+
+请求参数
+
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| pairSymbol | String | 是 |交易对（如：BTC_USDT） |
+| states | Short[] | 否 |订单状态(0:待成交 10:部分成交 20:全部成交 30:部分成交撤销 40:撤销 -1:失败)|
+| size | Integer | 否 |分页数量|
+| currentIndexSuffix | String | 否 |当前索引前缀，第一次请求会返回此值，下一次请求传递改值|
+
+返回值说明
+~~~
+  id: 数据库主键
+  orderId: 订单id
+  orderKey: 订单key
+  memberId: 用户id
+  memberKey: 用户key
+  usr: 用户名
+  orderType: 订单类型（0:卖 1:买）
+  pairCode: 交易编码
+  tradeCoinKey: 交易币key
+  priceCoinKey: 定价币key
+  priceType: 价格类型 0:限价 1:市价
+  price: 价格
+  quantity: 数量
+  lastQuantity: 剩余数量
+  orderStatus: 订单状态
+  createdAt: 创建时间
+~~~
+
+## 3. Get /v2/orders/:order_id  <a name="order-query">查询指定订单</a>
+示例 Get https://www.webit.one/v2/orders/287231550456610816?api_id=1AYDREQxQfsnNx3i&sign=bed7f35ef5a66576b800d21baf055cbcd1bdeebe&timestamp=1548666282214
+~~~
+{
+    "code": 0,
+    "msg": "",
+    "data": {
+        "id": 760332,
+        "orderId": "287231550456610816",
+        "orderKey": "0b8f73ef4aeb2b630942ca0b1cc7a04f6cd0ecfc",
+        "memberId": 9443,
+        "memberKey": "wKUA1gjENmY37P62ALwSGr1GodO4B0Rc",
+        "usr": "luoyuling@xstar.io",
+        "clientId": "api",
+        "orderType": 1,
+        "pairCode": "QEPGyX",
+        "tradeCoinKey": "IopJI6vaaGNRZH63OrgF9daJVEGwK9l6",
+        "priceCoinKey": "shZ2ztiK2yVgYohXUP6QCayaqXZxFgfw",
+        "priceType": 0,
+        "price": 1,
+        "quantity": 10,
+        "lastQuantity": 10,
+        "orderStatus": -1,
+        "matched": false,
+        "createdAt": 1548647803813,
+        "lastModifiedAt": 1548647803813,
+        "version": 287231550662131712
+    }
+}
+~~~
+
+请求参数
+
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| order_id | String | 是 |订单id|
+
+返回值说明
+~~~
+  id: 数据库主键
+  orderId: 订单id
+  orderKey: 订单key
+  memberId: 用户id
+  memberKey: 用户key
+  usr: 用户名
+  orderType: 订单类型（0:卖 1:买）
+  pairCode: 交易编码
+  tradeCoinKey: 交易币key
+  priceCoinKey: 定价币key
+  priceType: 价格类型 0:限价 1:市价
+  price: 价格
+  quantity: 数量
+  lastQuantity: 剩余数量
+  orderStatus: 订单状态
+  createdAt: 创建时间
+~~~
+
+## 4. Post /v2/orders/:order_id/cancellation  <a name="order-cancel">撤销订单</a>
+示例 Post https://www.webit.one/v2/orders/293474758824050688/cancellation?api_id=1AYDREQxQfsnNx3i&sign=e85aa08f46e206815540e043bff3398a42fad312&timestamp=1548648157096
+~~~
+{
+    "code": 0,
+    "msg": "",
+    "data": {}
+}
+~~~
+
+请求参数
+
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| order_id | String | 是 |订单id|
+
+返回值说明
+~~~
+  无
+~~~
+
+## 5. Get /v2/orders/:order_id/trade-histories  <a name="order-history">查询指定订单的成交记录</a>
+示例 Get https://www.webit.one/v2/orders/293474758824050688/trade-histories?api_id=1AYDREQxQfsnNx3i&sign=2716543e64c5b75c4417098d82ca3623647abfc3&timestamp=1548661409339&pageNum=0&pageSize=50
+~~~
+{
+    "code": 0,
+    "msg": "",
+    "data": [
+        {
+            "id": 968563,
+            "tradeId": "293474759973294080",
+            "orderId": "293474758824050688",
+            "memberId": 9443,
+            "memberUsr": "luoyuling@xstar.io",
+            "fee": 0,
+            "pairCode": "vKBqM7",
+            "orderType": 1,
+            "tradeCoinKey": "fPDTBsMLo0g5lqyHZuqYbPCX33Gp7X2y",
+            "priceCoinKey": "33n8epTp82xnQGYgGvvqT6Ifp5FoWU3o",
+            "price": 1.3,
+            "quantity": 10,
+            "createdAt": 1550136300866
+        }
+    ]
+}
+~~~
+
+请求参数
+
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| order_id | String | 是 |订单id|
+| pageNum | Integer | 是 |第几页|
+| pageSize | Integer | 是 |每页显示多少条|
+
+返回值说明
+~~~
+  id: 数据库主键
+  tradeId: 交易id
+  orderId: 订单id
+  memberId: 用户id
+  memberUsr: 用户名
+  fee: 手续费
+  pairCode: 交易对编码
+  orderType: 订单类型（0:卖 1:买）
+  pairCode: 交易编码
+  orderType: 交易币key
+  priceCoinKey: 定价币key
+  tradeCoinKey: 交易币key
+  price: 价格
+  quantity: 数量
+  createdAt: 创建时间
 ~~~
