@@ -1,5 +1,5 @@
 # Webit交易所官方API文档
-* <a href="intro">介绍</a>
+* <a href="#intro">介绍</a>
 * 开始使用
 * 基础信息API
   * 查询服务器时间
