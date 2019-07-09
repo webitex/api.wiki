@@ -5,11 +5,11 @@
   * <a href="#server-time">查询服务器时间</a>
   * <a href="#coin">查询可用币种</a>
   * <a href="#trade-pair">查询可用交易对</a>
-* 币币行情API
-  * 获取ticker数据
-  * 获取最新深度明细
-  * 获取最新成交明细
-  * 获取K线数据
+* <a href="#market">币币行情API</a>
+  * <a href="#ticker">获取ticker数据</a>
+  * <a href="#depth">获取最新深度明细</a>
+  * <a href="#deal">获取最新成交明细</a>
+  * <a href="#k-line">获取K线数据</a>
 * 用户信息API
   * 获取用户资产
 * 订单信息API
@@ -110,7 +110,7 @@ RESPONSE
 
 # <a name="basic">基础信息API</a>
 ## 1. Get /v2/public/server-time  <a name="server-time">查询服务器时间</a>
-示例 Get https://www.webit.one/v2/public/server-time
+示例 Get https://www.webit.one/v2/public/server-time?sign=14024e886aaade1cbd5571d9640957937fbcbe2c&api_id=1AYDREQxQfsnNx3i&timestamp=1548666107542
 ~~~
 {
   "code": 0,
@@ -123,8 +123,8 @@ RESPONSE
   data: 当前时间戳
 ~~~
 
-## 2. Get /v2/public/pairs  <a name="coin">查询可用币种</a>
-示例 Get https://www.webit.one/v2/public/coins
+## 2. Get /v2/public/coins  <a name="coin">查询可用币种</a>
+示例 Get https://www.webit.one/v2/public/coins?api_id=1AYDREQxQfsnNx3i&timestamp=1548665344074&sign=37aa487d6e72851055878270e1175f6b31b83c44
 ~~~
 {
   "code": 0,
@@ -141,7 +141,7 @@ RESPONSE
 ~~~
 
 ## 3. Get /v2/public/pairs  <a name="trade-pair">查询可用交易对</a>
-示例 Get https://www.webit.one/v2/public/pairs
+示例 Get https://www.webit.one/v2/public/pairs?api_id=1AYDREQxQfsnNx3i&timestamp=1548660983611&sign=ed653781fec6b758c52ad689213bc781a58207d0
 ~~~
 {
   "code": 0,
@@ -163,4 +163,134 @@ RESPONSE
   price_coin: 定价币
   price_percision: 定价币精度
   trade_percision: 交易币精度
+~~~
+
+# <a name="market">币币行情API</a>
+## 1. Get /v2/market/ticker/:pair_symbol  <a name="ticker">获取 ticker 数据</a>
+示例 Get https://www.webit.one/v2/market/ticker/WCG_BTC?api_id=1AYDREQxQfsnNx3i&timestamp=1548661782263&sign=e36d92d019323013e4c639f2fa02485ec6fd7de1
+~~~
+{
+  "code": 0,
+  "data": [
+    [
+      0.0718,
+      0.001042,
+      0.06400001,
+      3.742438,
+      0.07179999,
+      0.35899995
+    ]
+  ]
+}
+~~~
+请求参数
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| pair_symbol | String | 是 |交易对(如BTC_USDT)|
+返回值说明
+~~~
+  0.0718, 最新成交价
+  0.001042, 最近一笔成交的成交量
+  0.06400001, 最大买一价
+  3.742438, 最大买一量
+  0.07179999, 最小卖一价
+  0.35899995, 最小卖一量
+~~~
+
+## 2. Get /v2/market/depth/:pair_symbol  <a name="depth">获取最新深度明细</a>
+示例 Get https://www.webit.one/v2/market/depth/BTC_USDTK?api_id=1AYDREQxQfsnNx3i&timestamp=1548661141116&sign=a708ecafeb92491d9e242be84e759b5d0ef307a9
+~~~
+{
+  "code": 0,
+  "data": {
+    "asks": [
+      [
+        0.07179999,
+        0.35899995,
+      ]
+    ],
+    "bids": [
+      [
+        0.06400001,
+        3.742438,
+      ]
+    ]
+  }
+}
+~~~
+请求参数
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| pair_symbol | String | 是 |交易对(如BTC_USDT)|
+返回值说明
+~~~
+  0.07179999, 卖1价
+  0.35899995, 卖1量
+  0.06400001, 买1价
+  3.742438, 买1量
+~~~
+
+## 3. Get /v2/market/:pair_symbol  <a name="deal">获取最新成交明细</a>
+示例 Get https://www.webit.one/v2/market/WCG_BTC?api_id=1AYDREQxQfsnNx3i&timestamp=1548661601773&sign=9511df71135cb5e469dc7be51002c5a2144f6ec1
+~~~
+{
+  "code": 0,
+  "data": [{
+    "id": "554fd30d-86c1-44fa-9705-f0d0c54b52ff-431222393705267213",
+    "amount": 1.00000000,
+    "timestamp": 15000000000,
+    "side": "bid",
+    "price": 0.07179999
+  }]
+}
+~~~
+请求参数
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| pair_symbol | String | 是 |交易对(如BTC_USDT)|
+返回值说明
+~~~
+  id: 交易id
+  amount: 成交量
+  timestamp: 时间戳
+  side: 交易方向（bid:卖 ask:买 ）
+  price: 价格
+~~~
+
+## 4. Get /v2/market/klines/:resolution/:pair_symbol?from=:from&to=:to  <a name="k-line">获取K线数据</a>
+示例 Get https://www.webit.one/v2/market/klines/1W/WCG_BTC?from=1548302555&to=1548388955&api_id=1AYDREQxQfsnNx3i&timestamp=1548664122968&sign=23048bd6fa7e080af51be5fbadd97fea78a9c156
+~~~
+{
+  "code": 0,
+  "msg": "",
+  "data": {
+      "t": [ 1527069600 ],
+      "o": [ 0.00000601 ],
+      "c": [ 0.000006 ],
+      "h": [ 0.00000822 ],
+      "l": [ 0.000006 ],
+      "v": [ 4261 ],
+      "s": "ok",
+      "noData": false,
+      "nextTime": null
+  }
+}
+~~~
+请求参数
+| 参数名 | 参数类型 |必填| 参数说明 |
+| :--- | :------- | :------- | :------------- |
+| resolution | String | 是 |1:1分钟,5:5分钟,15:15分钟,30:30分钟,60:60分钟,240:240分钟,1D:1天,5D:5天,1W:1星期,1M:1月 |
+| pair_symbol | String | 是 |交易对(如BTC_USDT)|
+| from | Long | 是 |开始时间|
+| to | Long | 是 |结束时间|
+返回值说明
+~~~
+  t: 时间
+  o: 开盘价
+  c: 收盘价
+  h: 最高价
+  l: 最低价
+  v: 交易量
+  s: 是否成功,
+  noData: 是否无数据
 ~~~
