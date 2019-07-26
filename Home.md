@@ -167,7 +167,7 @@ RESPONSE
 
 # <a name="market">币币行情API</a>
 ## 1. Get /v2/market/ticker/:pair_symbol  <a name="ticker">获取 ticker 数据</a>
-示例 Get https://www.webit.one/v2/market/ticker/WCG_BTC?api_id=1AYDREQxQfsnNx3i&timestamp=1548661782263&sign=e36d92d019323013e4c639f2fa02485ec6fd7de1
+示例 Get https://www.webit.one/v2/market/ticker/ETH_BTC?api_id=1AYDREQxQfsnNx3i&timestamp=1548661782263&sign=e36d92d019323013e4c639f2fa02485ec6fd7de1
 ~~~
 {
   "code": 0,
@@ -235,7 +235,7 @@ RESPONSE
 ~~~
 
 ## 3. Get /v2/market/:pair_symbol  <a name="deal">获取最新成交明细</a>
-示例 Get https://www.webit.one/v2/market/WCG_BTC?api_id=1AYDREQxQfsnNx3i&timestamp=1548661601773&sign=9511df71135cb5e469dc7be51002c5a2144f6ec1
+示例 Get https://www.webit.one/v2/market/ETH_BTC?api_id=1AYDREQxQfsnNx3i&timestamp=1548661601773&sign=9511df71135cb5e469dc7be51002c5a2144f6ec1
 ~~~
 {
   "code": 0,
@@ -264,7 +264,7 @@ RESPONSE
 ~~~
 
 ## 4. Get /v2/market/klines/:resolution/:pair_symbol?from=:from&to=:to  <a name="k-line">获取K线数据</a>
-示例 Get https://www.webit.one/v2/market/klines/1W/WCG_BTC?from=1548302555&to=1548388955&api_id=1AYDREQxQfsnNx3i&timestamp=1548664122968&sign=23048bd6fa7e080af51be5fbadd97fea78a9c156
+示例 Get https://www.webit.one/v2/market/klines/1W/ETH_BTC?from=1548302555&to=1548388955&api_id=1AYDREQxQfsnNx3i&timestamp=1548664122968&sign=23048bd6fa7e080af51be5fbadd97fea78a9c156
 ~~~
 {
   "code": 0,
