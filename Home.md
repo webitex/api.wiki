@@ -200,7 +200,7 @@ RESPONSE
 ~~~
 
 ## 2. Get /v2/market/depth/:pair_symbol  <a name="depth">获取最新深度明细</a>
-示例 Get https://www.webit.one/v2/market/depth/BTC_USDTK?api_id=1AYDREQxQfsnNx3i&timestamp=1548661141116&sign=a708ecafeb92491d9e242be84e759b5d0ef307a9
+示例 Get https://www.webit.one/v2/market/depth/BTC_USDT?api_id=1AYDREQxQfsnNx3i&timestamp=1548661141116&sign=a708ecafeb92491d9e242be84e759b5d0ef307a9
 ~~~
 {
   "code": 0,
@@ -349,7 +349,7 @@ RESPONSE
 请求示例
 ~~~
 {
-	"pairSymbol": "BTC_USDTK",
+	"pairSymbol": "BTC_USDT",
 	"price": 0.01,
 	"quantity": 10
 }
@@ -362,7 +362,7 @@ RESPONSE
 ~~~
 
 ## 2. Get /v2/orders  <a name="order-my">查询我的订单</a>
-示例 Get https://www.webit.one/v2/orders?api_id=1AYDREQxQfsnNx3i&timestamp=1548659805873&sign=78d2ac41dfe927715dfca683b7998eecfcea1e77&pairSymbol=BTC_USDTK&states=0&size=10
+示例 Get https://www.webit.one/v2/orders?api_id=1AYDREQxQfsnNx3i&timestamp=1548659805873&sign=78d2ac41dfe927715dfca683b7998eecfcea1e77&pairSymbol=BTC_USDT&states=0&size=10
 ~~~
 {
     "code": 0,
