@@ -400,6 +400,7 @@ RESPONSE
 | :--- | :------- | :------- | :------------- |
 | pairSymbol | String | 是 |交易对（如：BTC_USDT） |
 | states | Short[] | 否 |订单状态(0:待成交 10:部分成交 20:全部成交 30:部分成交撤销 40:撤销 -1:失败)|
+| orderType | Short | 否 |订单类型(0:买 1:卖)|
 | size | Integer | 否 |分页数量|
 | currentIndexSuffix | String | 否 |当前索引前缀，第一次请求会返回此值，下一次请求传递改值|
 
